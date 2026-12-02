@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1117;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex; justify-content: center;
+    padding: 16px;
+  }
+</style>
+</head>
+<body>
+<svg width="780" height="1040" viewBox="0 0 780 1040">
+<defs>
+  <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+    <polygon points="0 0,7 3.5,0 7" fill="#8b949e"/>
+  </marker>
+  <marker id="arr-g" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+    <polygon points="0 0,7 3.5,0 7" fill="#3fb950"/>
+  </marker>
+  <marker id="arr-r" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+    <polygon points="0 0,7 3.5,0 7" fill="#f85149"/>
+  </marker>
+  <marker id="arr-b" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+    <polygon points="0 0,7 3.5,0 7" fill="#58a6ff"/>
+  </marker>
+</defs>
+
+<!-- ── TITLE ── -->
+<text x="390" y="20" text-anchor="middle" fill="#e6edf3" font-size="12.5" font-weight="700" font-family="Segoe UI,sans-serif">CANSAT FLIGHT SOFTWARE — STATE MACHINE</text>
+
+<!-- ════════════════ INIT CHAIN ════════════════ -->
+<!-- POWER ON -->
+<rect x="315" y="30" width="150" height="26" rx="13" fill="#1f6feb" stroke="#388bfd" stroke-width="1.5"/>
+<text x="390" y="47" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Segoe UI,sans-serif">POWER ON</text>
+<line x1="390" y1="56" x2="390" y2="68" stroke="#8b949e" stroke-width="1.4" marker-end="url(#arr)"/>
+
+<!-- Init HW -->
+<rect x="280" y="68" width="220" height="24" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1.2"/>
+<text x="390" y="84" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Init: BMP390 · ICM20948 · GPS · SD</text>
+<line x1="390" y1="92" x2="390" y2="104" stroke="#8b949e" stroke-width="1.4" marker-end="url(#arr)"/>
+
+<!-- Sample Ground Pressure -->
+<rect x="288" y="104" width="204" height="24" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1.2"/>
+<text x="390" y="120" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Sample Ground Pressure (avg ×10)</text>
+<line x1="390" y1="128" x2="390" y2="140" stroke="#8b949e" stroke-width="1.4" marker-end="url(#arr)"/>
+
+<!-- State = LAUNCH_PAD -->
+<rect x="305" y="140" width="170" height="24" rx="4" fill="#0d419d" stroke="#388bfd" stroke-width="1.5"/>
+<text x="390" y="156" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="Segoe UI,sans-serif">STATE = LAUNCH_PAD</text>
+<line x1="390" y1="164" x2="390" y2="176" stroke="#8b949e" stroke-width="1.4" marker-end="url(#arr)"/>
+
+<!-- MAIN LOOP label -->
+<rect x="330" y="176" width="120" height="20" rx="3" fill="#21262d" stroke="#58a6ff" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="390" y="190" text-anchor="middle" fill="#58a6ff" font-size="9" font-weight="700" font-family="Segoe UI,sans-serif">▶ MAIN LOOP</text>
+<line x1="390" y1="196" x2="390" y2="208" stroke="#8b949e" stroke-width="1.4" marker-end="url(#arr)"/>
+
+<!-- ════════════════ COMMAND CHECKS ════════════════ -->
+<!-- CXON? -->
+<polygon points="390,208 452,228 390,248 328,228" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+<text x="390" y="225" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">CXON</text>
+<text x="390" y="237" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Command?</text>
+<!-- YES right -->
+<line x1="452" y1="228" x2="528" y2="228" stroke="#3fb950" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<text x="463" y="224" fill="#3fb950" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">YES</text>
+<rect x="528" y="216" width="120" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+<text x="588" y="232" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Telemetry = ON</text>
+<!-- NO down -->
+<line x1="390" y1="248" x2="390" y2="262" stroke="#f85149" stroke-width="1.2" marker-end="url(#arr-r)"/>
+<text x="396" y="260" fill="#f85149" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">NO</text>
+
+<!-- CAL? -->
+<polygon points="390,262 452,282 390,302 328,282" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+<text x="390" y="279" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">CAL</text>
+<text x="390" y="291" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Command?</text>
+<line x1="452" y1="282" x2="528" y2="282" stroke="#3fb950" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<text x="463" y="278" fill="#3fb950" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">YES</text>
+<rect x="528" y="270" width="120" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+<text x="588" y="286" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Alt Reset → 0</text>
+<line x1="390" y1="302" x2="390" y2="316" stroke="#f85149" stroke-width="1.2" marker-end="url(#arr-r)"/>
+<text x="396" y="314" fill="#f85149" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">NO</text>
+
+<!-- SIM? -->
+<polygon points="390,316 452,336 390,356 328,336" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+<text x="390" y="333" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">SIM</text>
+<text x="390" y="345" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Command?</text>
+<line x1="452" y1="336" x2="528" y2="336" stroke="#3fb950" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<text x="463" y="332" fill="#3fb950" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">YES</text>
+<rect x="528" y="324" width="120" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+<text x="588" y="340" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Enable SIM Mode</text>
+<line x1="390" y1="356" x2="390" y2="370" stroke="#f85149" stroke-width="1.2" marker-end="url(#arr-r)"/>
+<text x="396" y="368" fill="#f85149" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">NO</text>
+
+<!-- YES boxes merge back down via right rail -->
+<path d="M648,228 L668,228 L668,382 L502,382" stroke="#6e7681" stroke-width="1.1" stroke-dasharray="3,2" fill="none" marker-end="url(#arr)"/>
+<path d="M648,282 L662,282 L662,382" stroke="#6e7681" stroke-width="1.1" stroke-dasharray="3,2" fill="none"/>
+<path d="M648,336 L656,336 L656,382" stroke="#6e7681" stroke-width="1.1" stroke-dasharray="3,2" fill="none"/>
+
+<!-- READ SENSORS -->
+<rect x="278" y="370" width="224" height="24" rx="4" fill="#21262d" stroke="#58a6ff" stroke-width="1.3"/>
+<text x="390" y="386" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Segoe UI,sans-serif">READ SENSORS (Real or Simulated)</text>
+<line x1="390" y1="394" x2="390" y2="408" stroke="#8b949e" stroke-width="1.4" marker-end="url(#arr)"/>
+
+<!-- CHECK STATE -->
+<rect x="315" y="408" width="150" height="22" rx="3" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="390" y="423" text-anchor="middle" fill="#58a6ff" font-size="9.5" font-weight="700" font-family="Segoe UI,sans-serif">{ CHECK STATE }</text>
+
+<!-- ════ STATE SPINE ════ -->
+<!-- Spine goes down from CHECK STATE -->
+<line x1="390" y1="430" x2="390" y2="920" stroke="#30363d" stroke-width="1.3"/>
+
+<!-- ════ LAUNCH_PAD branch (left) ════ -->
+<line x1="390" y1="444" x2="280" y2="444" stroke="#58a6ff" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<rect x="196" y="432" width="84" height="24" rx="4" fill="#0d419d" stroke="#388bfd" stroke-width="1.5"/>
+<text x="238" y="448" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="Segoe UI,sans-serif">LAUNCH_PAD</text>
+<!-- Alt > 20m? diamond -->
+<line x1="196" y1="444" x2="155" y2="444" stroke="#8b949e" stroke-width="1.3" marker-end="url(#arr)"/>
+<polygon points="112,444 155,457 112,470 69,457" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+<text x="112" y="460" text-anchor="middle" fill="#e6edf3" font-size="8.5" font-family="Segoe UI,sans-serif">Alt &gt; 20m?</text>
+<!-- YES → down to ASCENT state box -->
+<line x1="112" y1="470" x2="112" y2="506" stroke="#3fb950" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<text x="118" y="492" fill="#3fb950" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">YES</text>
+<!-- NO label -->
+<text x="60" y="466" fill="#f85149" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">NO→(loop)</text>
+
+<!-- ════ ASCENT branch (left) ════ -->
+<line x1="390" y1="502" x2="280" y2="502" stroke="#58a6ff" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<rect x="196" y="490" width="84" height="24" rx="4" fill="#1a4c1a" stroke="#3fb950" stroke-width="1.5"/>
+<text x="238" y="506" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="Segoe UI,sans-serif">ASCENT</text>
+<!-- LP YES arrives at ASCENT box -->
+<line x1="112" y1="506" x2="196" y2="502" stroke="#3fb950" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<!-- Update Max Alt -->
+<rect x="46" y="490" width="104" height="22" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+<text x="98" y="505" text-anchor="middle" fill="#e6edf3" font-size="9" font-family="Segoe UI,sans-serif">Update Max Alt</text>
+<line x1="196" y1="502" x2="150" y2="502" stroke="#8b949e" stroke-width="1.3" marker-end="url(#arr)"/>
+<!-- Drop > 10m? diamond -->
+<line x1="46" y1="501" x2="18" y2="501" x2="18" y2="538" stroke="#8b949e" stroke-width="1.3"/>
+<polygon points="62,538 106,551 62,564 18,551" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+<text x="62" y="555" text-anchor="middle" fill="#e6edf3" font-size="8.5" font-family="Segoe UI,sans-serif">Drop&gt;10m?</text>
+<line x1="18" y1="538" x2="18" y2="551" stroke="#8b949e" stroke-width="1.3"/>
+<line x1="18" y1="551" x2="18" y2="551" stroke="#8b949e" stroke-width="1.3" marker-end="url(#arr)"/>
+<!-- YES right → APOGEE state box -->
+<line x1="106" y1="551" x2="196" y2="560" stroke="#3fb950" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<text x="118" y="548" fill="#3fb950" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">YES</text>
+<!-- NO label -->
+<text x="22" y="574" fill="#f85149" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">NO→(loop)</text>
+
+<!-- ════ APOGEE branch (left) ════ -->
+<line x1="390" y1="560" x2="280" y2="560" stroke="#58a6ff" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<rect x="196" y="548" width="84" height="24" rx="4" fill="#4d2c00" stroke="#e3b341" stroke-width="1.5"/>
+<text x="238" y="564" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="Segoe UI,sans-serif">APOGEE</text>
+<!-- APOGEE immediately → DESCENT: arrow down then right to DESCENT state box -->
+<line x1="238" y1="572" x2="238" y2="618" stroke="#e3b341" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<text x="244" y="600" fill="#e3b341" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">→DESCENT</text>
+
+<!-- ════ DESCENT branch (left) ════ -->
+<line x1="390" y1="618" x2="280" y2="618" stroke="#58a6ff" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<rect x="196" y="606" width="84" height="24" rx="4" fill="#3d0c0c" stroke="#f85149" stroke-width="1.5"/>
+<text x="238" y="622" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="Segoe UI,sans-serif">DESCENT</text>
+<!-- APOGEE arrow arrives -->
+<line x1="238" y1="618" x2="196" y2="618" stroke="#e3b341" stroke-width="1.4" marker-end="url(#arr-g)"/>
+
+<!-- ── Descent: Alt ≤ 80% Max? ── -->
+<polygon points="390,648 450,664 390,680 330,664" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+<text x="390" y="661" text-anchor="middle" fill="#e6edf3" font-size="8.5" font-family="Segoe UI,sans-serif">Alt ≤ 80%</text>
+<text x="390" y="672" text-anchor="middle" fill="#e6edf3" font-size="8.5" font-family="Segoe UI,sans-serif">Max Alt?</text>
+<!-- connector from DESCENT box to diamond -->
+<line x1="280" y1="618" x2="330" y2="664" stroke="#8b949e" stroke-width="1.3" marker-end="url(#arr)"/>
+<!-- YES right -->
+<line x1="450" y1="664" x2="520" y2="664" stroke="#3fb950" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<text x="460" y="660" fill="#3fb950" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">YES</text>
+<rect x="520" y="652" width="118" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+<text x="579" y="668" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Servo 1: 180°</text>
+<!-- NO down -->
+<line x1="390" y1="680" x2="390" y2="698" stroke="#f85149" stroke-width="1.2" marker-end="url(#arr-r)"/>
+<text x="396" y="696" fill="#f85149" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">NO</text>
+
+<!-- ── Descent: 400m > Alt > 3m? ── -->
+<polygon points="390,698 450,714 390,730 330,714" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+<text x="390" y="711" text-anchor="middle" fill="#e6edf3" font-size="8.5" font-family="Segoe UI,sans-serif">400m&gt;Alt</text>
+<text x="390" y="722" text-anchor="middle" fill="#e6edf3" font-size="8.5" font-family="Segoe UI,sans-serif">&gt; 3m?</text>
+<!-- YES right -->
+<line x1="450" y1="714" x2="520" y2="714" stroke="#3fb950" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<text x="460" y="710" fill="#3fb950" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">YES</text>
+<rect x="520" y="702" width="118" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+<text x="579" y="718" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Burnwire: ON 🔥</text>
+<!-- Servo box feeds into burnwire check via right rail merge -->
+<path d="M638,664 L658,664 L658,726 L638,726" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2" fill="none"/>
+<!-- NO down -->
+<line x1="390" y1="730" x2="390" y2="748" stroke="#f85149" stroke-width="1.2" marker-end="url(#arr-r)"/>
+<text x="396" y="746" fill="#f85149" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">NO</text>
+
+<!-- ── Descent: Alt < 2m? ── -->
+<polygon points="390,748 450,764 390,780 330,764" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+<text x="390" y="768" text-anchor="middle" fill="#e6edf3" font-size="9" font-family="Segoe UI,sans-serif">Alt &lt; 2m?</text>
+<!-- YES → right → down → LANDED box -->
+<path d="M450,764 L520,764 L520,810 L474,810" stroke="#3fb950" stroke-width="1.4" fill="none" marker-end="url(#arr-g)"/>
+<text x="460" y="760" fill="#3fb950" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">YES</text>
+<!-- NO down -->
+<line x1="390" y1="780" x2="390" y2="830" stroke="#f85149" stroke-width="1.2" marker-end="url(#arr-r)"/>
+<text x="396" y="810" fill="#f85149" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">NO</text>
+<!-- Burnwire merge to Alt<2m -->
+<path d="M638,714 L672,714 L672,764 L450,764" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2" fill="none"/>
+
+<!-- ════ LANDED branch ════ -->
+<line x1="390" y1="800" x2="390" y2="810" stroke="#58a6ff" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<rect x="390" y="798" width="84" height="24" rx="4" fill="#1c2820" stroke="#56d364" stroke-width="1.5"/>
+<text x="432" y="814" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="Segoe UI,sans-serif">LANDED</text>
+<!-- Burnwire OFF -->
+<rect x="390" y="830" width="130" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1"/>
+<text x="455" y="846" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Burnwire: OFF (Safety)</text>
+<line x1="432" y1="822" x2="432" y2="830" stroke="#56d364" stroke-width="1.3" marker-end="url(#arr-g)"/>
+
+<!-- ════ TELEMETRY CHECK ════ -->
+<!-- merge: NO from Alt<2m + LANDED burnwire both feed into telem check -->
+<path d="M455,854 L455,876 L450,876" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="3,2" fill="none"/>
+<line x1="390" y1="860" x2="390" y2="876" stroke="#f85149" stroke-width="1" stroke-dasharray="3,2"/>
+
+<polygon points="390,876 452,892 390,908 328,892" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+<text x="390" y="889" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">Telemetry</text>
+<text x="390" y="901" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">ON?</text>
+<!-- YES right -->
+<line x1="452" y1="892" x2="520" y2="892" stroke="#3fb950" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<text x="462" y="888" fill="#3fb950" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">YES</text>
+<rect x="520" y="880" width="148" height="24" rx="4" fill="#161b22" stroke="#58a6ff" stroke-width="1"/>
+<text x="594" y="896" text-anchor="middle" fill="#e6edf3" font-size="9.5" font-family="Segoe UI,sans-serif">TX Telemetry + Save SD</text>
+<!-- NO down -->
+<line x1="390" y1="908" x2="390" y2="924" stroke="#f85149" stroke-width="1.2" marker-end="url(#arr-r)"/>
+<text x="396" y="922" fill="#f85149" font-size="8" font-weight="700" font-family="Segoe UI,sans-serif">NO</text>
+
+<!-- END LOOP -->
+<rect x="330" y="924" width="120" height="22" rx="3" fill="#0d1117" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="390" y="939" text-anchor="middle" fill="#6e7681" font-size="9" font-weight="700" font-family="Segoe UI,sans-serif">END LOOP ITERATION</text>
+
+<!-- TX merges to END LOOP -->
+<path d="M668,892 L700,892 L700,935 L450,935" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2" fill="none" marker-end="url(#arr)"/>
+
+<!-- ════ LOOP BACK (left sweep) ════ -->
+<path d="M330,935 L18,935 L18,186 L330,186" stroke="#58a6ff" stroke-width="1.2" stroke-dasharray="4,3" fill="none" marker-end="url(#arr-b)"/>
+<text x="10" y="568" fill="#58a6ff" font-size="8.5" font-weight="700" font-family="Segoe UI,sans-serif" transform="rotate(-90,10,568)">◀ LOOP BACK</text>
+
+<!-- ════ STATE SPINE branch ticks (visual) ════ -->
+<line x1="390" y1="560" x2="390" y2="560" stroke="#30363d" stroke-width="0"/>
+
+</svg>
+</body>
+</html>
