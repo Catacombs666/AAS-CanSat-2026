@@ -6,9 +6,13 @@ def parse(path):
     with open(path, newline="", encoding="utf-8-sig") as source:
         reader = csv.reader(source)
         for line, row in enumerate(reader, 1):
-            if not row or row[0].strip() == "TEAM_ID":
+            if not row or not any(row):
                 continue
-            if len(row) < 22 or row[0].strip() != "1118":
+            if row[0].strip() == "TEAM_ID":
+                if [s.strip() for s in row[:22]] != FIELDS:
+                    raise ValueError(f"Line {line}: unexpected CSV schema")
+                continue
+            if len(row) < 22 or row[0].strip() != "1118" or row[3] not in ("F", "S") or (len(row) > 22 and row[22] != ""):
                 raise ValueError(f"Line {line}: not Team 1118 recovered schema")
             record = dict(zip(FIELDS, row))
             for key in ("ALTITUDE", "VOLTAGE", "CURRENT", "PRESSURE"):

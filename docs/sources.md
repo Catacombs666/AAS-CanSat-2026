@@ -13,7 +13,7 @@
 | CAD | Two STL files, one F3D model and egg-protection ZIP; authorship of individual files not established |
 | Fritzing | Three third-party component packages; licenses/provenance not established |
 
-Full PDFs, original photos, binary CAD and Fritzing archives cannot be transferred through the available text-only connector workflow; a separately prepared upload bundle is provided. Review team consent, personal photographs, and third-party licensing before public upload. Do not publish the third-party egg-protection archive or generic scale models without confirming provenance. The official letter confirms invitation rather than participation in a completed launch or exact rank.
+The official invitation PDF and original Fusion 360 body archive have been committed byte-for-byte. Seven prototype photographs, 18 CDR page extracts, the team logo and two historical illustrations are committed as compressed JPEG previews. Full original PDR/CDR PDFs remain in the separate review-document ZIP because the large direct binary transfer failed. Original full-resolution visual assets are also supplied in a separate ZIP. Review team consent, personal photographs, and third-party licensing before public upload. Do not publish the third-party egg-protection archive or generic scale models without confirming provenance. The [official letter](reviews/AAS-invitation-Team-1118.pdf) confirms invitation rather than participation in a completed launch or exact rank.
 
 The new portfolio design, offline dashboard, parser and illustrative sample are post-project reconstructions. No historical data has been invented. No blanket license is applied. The supplied materials may contain third-party marks and copyrighted components.
 
